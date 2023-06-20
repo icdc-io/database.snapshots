@@ -1,0 +1,7 @@
+export const snapshotsListheaders = [
+  { name: "name", headerName: "name", sortable: true , width: 2},
+  { name: "instance", headerName: "instance", sortable: false, width: 2 },
+  { name: "type", headerName: "type", sortable: false, width: 2 },
+  { name: "creationType", headerName: "creationType", sortable: false, width: 3 },
+  { name: "process", headerName: "", sortable: false, width: 5 },
+];

@@ -1,0 +1,36 @@
+.snapshots {
+
+
+  .snapshots-header p {
+    max-width: 1220px;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 19px;
+    color: #767676;
+  }
+
+  .snapshots-actions {
+    align-items: baseline;
+    display: flex;
+    justify-content: space-between;
+    margin: 16px 0;
+  }
+  .snapshots-list-table {
+    thead th {
+      border-left: none !important;
+    }
+  }
+
+  .process {
+    // opacity: 0.5;
+    font-size: 20px;
+    cursor: pointer;
+    width: max-content;
+    float: right;
+
+    &:hover {
+      // opacity: 1;
+    }
+  }
+}

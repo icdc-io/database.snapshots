@@ -1,5 +1,5 @@
 import * as ActionTypes from "./AppConstants";
-import { fetchData, deleteData, createData, updateData } from "container/Api";
+import { fetchData, createData } from "container/Api";
 import cogoToast from "cogo-toast";
 import _ from "lodash";
 

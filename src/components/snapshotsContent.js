@@ -22,11 +22,9 @@ const SnapshotsContent = ({ t, history }) => {
   const [search, setSearch] = useState("");
   const [direction, setDirection] = useState("ascending");
   const [column, setColumn] = useState(null);
-  const [gateways, setGateways] = useState([]);
   const [filteredData, setFilteredData] = useState([]);
 
   const user = useSelector((state) => state.host.user);
-  const baseUrls = useSelector((state) => state.host.baseUrls);
 
   useEffect(() => {
     dispatch(fetchSnapshots());
@@ -34,18 +32,18 @@ const SnapshotsContent = ({ t, history }) => {
 
   useEffect(() => {
     setFilteredData(onSearch(snapshots, search));
-}, [search, snapshots]);
+  }, [search, snapshots]);
 
   const handleSort = (columnName) => {
     if (column !== columnName) {
       setColumn(columnName);
-      setGateways(_.sortBy(gateways, [columnName]));
+      setFilteredData(_.sortBy(filteredData, [columnName]));
       setDirection("ascending");
       return;
     }
 
     direction === "ascending" ? setDirection("descending") : setDirection("ascending");
-    setGateways(gateways.reverse());
+    setFilteredData(filteredData.reverse());
   };
 
   const displayHeaders = snapshotsListheaders.map((item, key) => (
@@ -71,7 +69,8 @@ const SnapshotsContent = ({ t, history }) => {
       }
 
       if (header.name === "process") {
-        content = snapshot.state_name === "Available" ? (
+        content =
+          snapshot.state_name === "Available" ? (
             <div className="process" onClick={() => dispatch(restoreSnapshots(snapshot.id))}>
               <img src={processIcon} />
             </div>
@@ -107,13 +106,15 @@ const SnapshotsContent = ({ t, history }) => {
   return (
     <div className="snapshots">
       <div className="snapshots-header">
-        <h2>{t("snapshots")} <p>({snapshots.length})</p></h2>
+        <h2>
+          {t("snapshots")} <p>({snapshots.length})</p>
+        </h2>
         <p>{t("snapshotsDescript")}</p>
       </div>
       <div className="snapshots-actions">
         <Input className="small-input" icon="search" placeholder={t("searchByKeyword")} onChange={(event) => setSearch(event.target.value)} value={search} />
         <div style={{ display: "flex" }}>
-          <ApiButton element="snapshots" user={user} locationUrl={"https://apidb.icdc.alb.ycz.icdc.io/api/databases/v1"} />
+          <ApiButton element="snapshots" user={user} locationUrl={"https://apidb.icdc.alb.ycz.icdc.io"} />
         </div>
       </div>
       <div className="table-container" style={{ height: 590 }}>

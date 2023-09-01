@@ -1,26 +1,40 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import _ from "lodash";
 import { withRouter } from "react-router-dom";
 import "./snapshotsContent.scss";
-import { Icon, Input, Table } from "semantic-ui-react";
-import { useSelector } from "react-redux";
-import { mockSnapshots } from "../mockData";
+import { Input, Popup, Table } from "semantic-ui-react";
+import { useDispatch, useSelector } from "react-redux";
 import { snapshotsListheaders } from "../constants/initialData";
 import processIcon from "../assets/process.svg";
+import { fetchSnapshots, restoreSnapshots } from "../AppActions";
+import { onSearch } from "../utils/search";
 
 const ApiButton = React.lazy(() => import("container/ApiButton"));
 
 const SnapshotsContent = ({ t, history }) => {
   window.goToRootRoute = () => history.push("/snapshots");
 
-  const [searchTerm, setSearchTerm] = useState("");
+  const dispatch = useDispatch();
+
+  const snapshots = useSelector((state) => state.SnapshotsStore.snapshots);
+
+  const [search, setSearch] = useState("");
   const [direction, setDirection] = useState("ascending");
   const [column, setColumn] = useState(null);
   const [gateways, setGateways] = useState([]);
+  const [filteredData, setFilteredData] = useState([]);
 
   const user = useSelector((state) => state.host.user);
   const baseUrls = useSelector((state) => state.host.baseUrls);
+
+  useEffect(() => {
+    dispatch(fetchSnapshots());
+  }, [dispatch]);
+
+  useEffect(() => {
+    setFilteredData(onSearch(snapshots, search));
+}, [search, snapshots]);
 
   const handleSort = (columnName) => {
     if (column !== columnName) {
@@ -52,8 +66,32 @@ const SnapshotsContent = ({ t, history }) => {
     const tableRow = snapshotsListheaders.map((header, key) => {
       let content = snapshot[header.name];
 
+      if (header.name === "created_at") {
+        content = snapshot[header.name].replace(/T/g, " ");
+      }
+
       if (header.name === "process") {
-        content = <div className="process"><img src={processIcon}/></div>
+        content = snapshot.state_name === "Available" ? (
+            <div className="process" onClick={() => dispatch(restoreSnapshots(snapshot.id))}>
+              <img src={processIcon} />
+            </div>
+          ) : snapshot.state_name === "Unavailable" ? (
+            <Popup
+              position="left center"
+              inverted
+              content={t("snapshotPopupContent")}
+              trigger={
+                <div className="process-unavailable">
+                  <img src={processIcon} />
+                </div>
+              }
+            />
+          ) : (
+            <div className="process-restoring">
+              <span>{t("restoringDots")}</span>
+              <div className="loader"></div>
+            </div>
+          );
       }
       return (
         <Table.Cell key={key} width={header.width}>
@@ -64,18 +102,18 @@ const SnapshotsContent = ({ t, history }) => {
     return tableRow;
   };
 
-  const displayTableData = mockSnapshots.map((el, key) => <Table.Row key={key}>{tableCells(el)}</Table.Row>);
+  const displayTableData = filteredData.map((el, key) => <Table.Row key={key}>{tableCells(el)}</Table.Row>);
 
   return (
     <div className="snapshots">
       <div className="snapshots-header">
-        <h2>{t("snapshots")}</h2>
+        <h2>{t("snapshots")} <p>({snapshots.length})</p></h2>
         <p>{t("snapshotsDescript")}</p>
       </div>
       <div className="snapshots-actions">
-        <Input className="small-input" icon="search" placeholder={t("searchByKeyword")} onChange={(event) => setSearchTerm(event.target.value)} value={searchTerm} />
+        <Input className="small-input" icon="search" placeholder={t("searchByKeyword")} onChange={(event) => setSearch(event.target.value)} value={search} />
         <div style={{ display: "flex" }}>
-          <ApiButton element="vpnGateway" user={user} locationUrl={"baseUrls[user.location]"} />
+          <ApiButton element="snapshots" user={user} locationUrl={"https://apidb.icdc.alb.ycz.icdc.io/api/databases/v1"} />
         </div>
       </div>
       <div className="table-container" style={{ height: 590 }}>
@@ -86,7 +124,7 @@ const SnapshotsContent = ({ t, history }) => {
           <Table.Body>{displayTableData}</Table.Body>
         </Table>
 
-        {searchTerm && <div className="empty-table">{t("noSearchResults")}</div>}
+        {filteredData.length === 0 && search && <div className="empty-table">{t("noSearchResults")}</div>}
       </div>
     </div>
   );

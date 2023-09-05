@@ -117,7 +117,7 @@ const SnapshotsContent = ({ t, history }) => {
           <ApiButton element="snapshots" user={user} locationUrl={"https://apidb.icdc.alb.ycz.icdc.io"} />
         </div>
       </div>
-      <div className="table-container" style={{ height: 590 }}>
+      <div className="table-container" style={{ minHeight: 590 }}>
         <Table className="snapshots-list-table" selectable={false} padded sortable basic="very">
           <Table.Header>
             <Table.Row>{displayHeaders}</Table.Row>

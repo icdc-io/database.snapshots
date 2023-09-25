@@ -16,7 +16,7 @@ const Snapshots = ({ t, store }) => {
   return (
     <Provider store={store}>
       <Segment style={{ minHeight: 792 }}>
-        <Router basename={process.env.NODE_ENV === "production" ? "/dbaas" : ""}>
+        <Router basename={process.env.NODE_ENV === "production" ? "/database" : ""}>
         <Switch>
           <Route exact path={"/snapshots"} render={() => <SnapshotsContent t={t} />} />
           <Redirect to={`/`} />

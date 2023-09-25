@@ -1,4 +1,4 @@
-# Snapshots - DBaaS Remote App
+# Snapshots - Database Remote App
 
 npm i --legacy-peer-deps - to avoid errors with old dependencies in libraries
 

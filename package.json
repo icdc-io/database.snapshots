@@ -1,11 +1,11 @@
 {
-  "name": "icdc-dbaas-snapshots",
+  "name": "icdc-database-snapshots",
   "version": "0.1.0",
   "private": true,
   "author": "icdc",
   "repository": {
     "type": "git",
-    "url": "https://code.zby.scdc.io/icdc/dbaas/snapshots"
+    "url": "https://code.zby.scdc.io/icdc/database/snapshots"
   },
   "dependencies": {
     "cogo-toast": "^4.2.3",

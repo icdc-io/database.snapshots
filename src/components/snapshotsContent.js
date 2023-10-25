@@ -18,13 +18,13 @@ const SnapshotsContent = ({ t, history }) => {
   const dispatch = useDispatch();
 
   const snapshots = useSelector((state) => state.SnapshotsStore.snapshots);
+  const user = useSelector((state) => state.host.user);
+  const baseUrls = useSelector(state => state.host.baseUrls);
 
   const [search, setSearch] = useState("");
   const [direction, setDirection] = useState("ascending");
   const [column, setColumn] = useState(null);
   const [filteredData, setFilteredData] = useState([]);
-
-  const user = useSelector((state) => state.host.user);
 
   useEffect(() => {
     dispatch(fetchSnapshots());
@@ -114,7 +114,7 @@ const SnapshotsContent = ({ t, history }) => {
       <div className="snapshots-actions">
         <Input className="small-input" icon="search" placeholder={t("searchByKeyword")} onChange={(event) => setSearch(event.target.value)} value={search} />
         <div style={{ display: "flex" }}>
-          <ApiButton element="snapshots" user={user} locationUrl={"https://apidb.icdc.alb.ycz.icdc.io"} />
+          <ApiButton element="snapshots" user={user} locationUrl={baseUrls[user.location]} />
         </div>
       </div>
       <div className="table-container" style={{ minHeight: 590 }}>

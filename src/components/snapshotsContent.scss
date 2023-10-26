@@ -1,6 +1,29 @@
 .snapshots {
   padding: 8px 12px !important;
 
+  .snapshots-header-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 14px;
+
+    h2 {
+      margin: 0;
+    }
+
+    .mark {
+      height: 30px;
+      width: 30px;
+      background-color: #2185D0;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 16px;
+      font-weight: 600;
+      margin-left: 10px;
+    }
+  }
 
   .snapshots-header {
     h2 {

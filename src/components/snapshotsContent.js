@@ -106,9 +106,7 @@ const SnapshotsContent = ({ t, history }) => {
   return (
     <div className="snapshots">
       <div className="snapshots-header">
-        <h2>
-          {t("snapshots")} <p>({snapshots.length})</p>
-        </h2>
+        <div className="snapshots-header-item"><h2>{t("snapshots")}</h2><div className="mark">{snapshots.length}</div></div>
         <p>{t("snapshotsDescript")}</p>
       </div>
       <div className="snapshots-actions">

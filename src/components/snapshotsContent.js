@@ -124,19 +124,11 @@ const SnapshotsContent = ({ t, history }) => {
             <Table.Row>{displayHeaders}</Table.Row>
           </Table.Header>
           <Table.Body>
-            {filteredData.length > 0 ? (
-              displayTableData
-            ) : (
-              <Table.Row>
-                <Table.Cell className="empty-list-cell">
-                  <div className="empty-list">{t("snapshotsEmpty")}</div>
-                </Table.Cell>
-              </Table.Row>
-            )}
+            {displayTableData}
           </Table.Body>
         </Table>
 
-        {/* {filteredData.length === 0 && search && <div className="empty-table">{t("noSearchResults")}</div>} */}
+        {filteredData.length === 0 && <div className="empty-list">{t("snapshotsEmpty")}</div>}
       </div>
     </div>
   );

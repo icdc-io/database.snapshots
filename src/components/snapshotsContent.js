@@ -19,7 +19,7 @@ const SnapshotsContent = ({ t, history }) => {
 
   const snapshots = useSelector((state) => state.SnapshotsStore.snapshots);
   const user = useSelector((state) => state.host.user);
-  const baseUrls = useSelector(state => state.host.baseUrls);
+  const baseUrls = useSelector((state) => state.host.baseUrls);
 
   const [search, setSearch] = useState("");
   const [direction, setDirection] = useState("ascending");
@@ -106,7 +106,10 @@ const SnapshotsContent = ({ t, history }) => {
   return (
     <div className="snapshots">
       <div className="snapshots-header">
-        <div className="snapshots-header-item"><h2>{t("snapshots")}</h2><div className="mark">{snapshots.length}</div></div>
+        <div className="snapshots-header-item">
+          <h2>{t("snapshots")}</h2>
+          <div className="mark">{snapshots.length}</div>
+        </div>
         <p>{t("snapshotsDescript")}</p>
       </div>
       <div className="snapshots-actions">
@@ -120,10 +123,20 @@ const SnapshotsContent = ({ t, history }) => {
           <Table.Header>
             <Table.Row>{displayHeaders}</Table.Row>
           </Table.Header>
-          <Table.Body>{displayTableData}</Table.Body>
+          <Table.Body>
+            {filteredData.length > 0 ? (
+              displayTableData
+            ) : (
+              <Table.Row>
+                <Table.Cell className="empty-list-cell">
+                  <div className="empty-list">{t("snapshotsEmpty")}</div>
+                </Table.Cell>
+              </Table.Row>
+            )}
+          </Table.Body>
         </Table>
 
-        {filteredData.length === 0 && search && <div className="empty-table">{t("noSearchResults")}</div>}
+        {/* {filteredData.length === 0 && search && <div className="empty-table">{t("noSearchResults")}</div>} */}
       </div>
     </div>
   );

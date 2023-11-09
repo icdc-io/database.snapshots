@@ -28,7 +28,7 @@ const SnapshotsContent = ({ t, history }) => {
 
   useEffect(() => {
     dispatch(fetchSnapshots());
-  }, [dispatch]);
+  }, [dispatch, user]);
 
   useEffect(() => {
     setFilteredData(onSearch(snapshots, search));

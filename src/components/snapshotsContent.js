@@ -6,9 +6,10 @@ import "./snapshotsContent.scss";
 import { Input, Popup, Table } from "semantic-ui-react";
 import { useDispatch, useSelector } from "react-redux";
 import { snapshotsListheaders } from "../constants/initialData";
-import processIcon from "../assets/process.svg";
+import restoreIcon from "../assets/restore-snap.svg";
 import { fetchSnapshots, restoreSnapshots } from "../AppActions";
 import { onSearch } from "../utils/search";
+import snapIcon from "../assets/snap.svg";
 
 const ApiButton = React.lazy(() => import("container/ApiButton"));
 
@@ -18,6 +19,7 @@ const SnapshotsContent = ({ t, history }) => {
   const dispatch = useDispatch();
 
   const snapshots = useSelector((state) => state.SnapshotsStore.snapshots);
+
   const user = useSelector((state) => state.host.user);
   const baseUrls = useSelector((state) => state.host.baseUrls);
 
@@ -64,6 +66,15 @@ const SnapshotsContent = ({ t, history }) => {
     const tableRow = snapshotsListheaders.map((header, key) => {
       let content = snapshot[header.name];
 
+      if (header.name === "name") {
+        content = (
+          <div className="name-cell">
+            <img src={snapIcon} width={29} />
+            {snapshot[header.name]}
+          </div>
+        );
+      }
+
       if (header.name === "created_at") {
         content = snapshot[header.name].replace(/T/g, " ");
       }
@@ -72,7 +83,7 @@ const SnapshotsContent = ({ t, history }) => {
         content =
           snapshot.state_name === "Available" ? (
             <div className="process" onClick={() => dispatch(restoreSnapshots(snapshot.id))}>
-              <img src={processIcon} />
+              <img src={restoreIcon} width={29} />
             </div>
           ) : snapshot.state_name === "Unavailable" ? (
             <Popup
@@ -81,7 +92,7 @@ const SnapshotsContent = ({ t, history }) => {
               content={t("snapshotPopupContent")}
               trigger={
                 <div className="process-unavailable">
-                  <img src={processIcon} />
+                  <img src={restoreIcon} width={29} />
                 </div>
               }
             />
@@ -103,6 +114,8 @@ const SnapshotsContent = ({ t, history }) => {
 
   const displayTableData = filteredData.map((el, key) => <Table.Row key={key}>{tableCells(el)}</Table.Row>);
 
+  const listIsEmpty = filteredData.length === 0;
+
   return (
     <div className="snapshots">
       <div className="snapshots-header">
@@ -119,16 +132,13 @@ const SnapshotsContent = ({ t, history }) => {
         </div>
       </div>
       <div className="table-container" style={{ minHeight: 590 }}>
-        <Table className="snapshots-list-table" selectable={false} padded sortable basic="very">
+        <Table className="snapshots-list-table" selectable={false} sortable>
           <Table.Header>
             <Table.Row>{displayHeaders}</Table.Row>
           </Table.Header>
-          <Table.Body>
-            {displayTableData}
-          </Table.Body>
+          <Table.Body>{displayTableData}</Table.Body>
         </Table>
-
-        {filteredData.length === 0 && <div className="empty-list">{t("snapshotsEmpty")}</div>}
+        {listIsEmpty && <div className="empty-list">{t("snapshotsEmpty")}</div>}
       </div>
     </div>
   );

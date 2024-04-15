@@ -114,8 +114,6 @@ const SnapshotsContent = ({ t, history }) => {
 
   const displayTableData = filteredData.map((el, key) => <Table.Row key={key}>{tableCells(el)}</Table.Row>);
 
-  const listIsEmpty = filteredData.length === 0;
-
   return (
     <div className="snapshots">
       <div className="snapshots-header">
@@ -138,7 +136,7 @@ const SnapshotsContent = ({ t, history }) => {
           </Table.Header>
           <Table.Body>{displayTableData}</Table.Body>
         </Table>
-        {listIsEmpty && <div className="empty-list">{t("snapshotsEmpty")}</div>}
+        {filteredData.length === 0 && <div className="snapshots-empty-list">{t("snapshotsEmpty")}</div>}
       </div>
     </div>
   );

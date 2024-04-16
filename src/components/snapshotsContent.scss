@@ -63,6 +63,30 @@
         margin-right: 20px;
       }
     }
+    .snapshots-not-found {
+      height: 160px;
+
+      td {
+        position: relative;
+      }
+      .snapshots-not-found-item {
+        position: absolute;
+        top: 55px;
+        left: 40%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        p {
+          font-size: 18px;
+          font-weight: 500;
+          line-height: 21.6px;
+          text-align: left;
+        }
+      }
+
+    }
+
     thead th {
       border-left: none !important;
       background-color: white;
@@ -127,17 +151,4 @@
       transform: rotate(360deg);
     }
   }
-}
-
-.snapshots-empty-list {
-  border: 1px solid #d1d1d1;
-  border-top: none;
-  width: 100%;
-  height: 140px;
-  font-size: 18px;
-  color: #3d3d3d;
-  font-weight: 500;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }

@@ -112,6 +112,16 @@ const SnapshotsContent = ({ t, history }) => {
     return tableRow;
   };
 
+  const snapshotsNotFound = (
+    <Table.Row className="snapshots-not-found">
+      <Table.Cell colSpan="8">
+        <div className="snapshots-not-found-item">
+          <p>{t("snapshotsEmpty")}</p>
+        </div>
+      </Table.Cell>
+    </Table.Row>
+  );
+
   const displayTableData = filteredData.map((el, key) => <Table.Row key={key}>{tableCells(el)}</Table.Row>);
 
   return (
@@ -134,9 +144,8 @@ const SnapshotsContent = ({ t, history }) => {
           <Table.Header>
             <Table.Row>{displayHeaders}</Table.Row>
           </Table.Header>
-          <Table.Body>{displayTableData}</Table.Body>
+          <Table.Body>{filteredData.length === 0 ? snapshotsNotFound : displayTableData}</Table.Body>
         </Table>
-        {filteredData.length === 0 && <div className="snapshots-empty-list">{t("snapshotsEmpty")}</div>}
       </div>
     </div>
   );

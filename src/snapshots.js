@@ -1,30 +1,30 @@
-import React, { useEffect } from "react";
-import { BrowserRouter as Router } from "react-router-dom";
-import { Redirect, Switch, Route } from "react-router-dom";
-import { Provider } from "react-redux";
+import React, { useEffect, useState } from "react";
+import { Navigate, Route, Routes } from "react-router-dom";
+import { Loader, Segment } from "semantic-ui-react";
 import { SnapshotsStore } from "./AppReducer";
+import SnapshotsContent from "./components/snapshotsContent";
 import "./App.scss";
-import { Segment } from "semantic-ui-react";
 
-const SnapshotsContent = React.lazy(() => import("./components/snapshotsContent"));
+const Overview = () => {
+	return (
+		<Segment style={{ minHeight: 792 }}>
+			<Routes>
+				<Route exact path={"/"} Component={SnapshotsContent} />
+				<Route path="*" element={<Navigate to={"/"} replace />} />
+			</Routes>
+		</Segment>
+	);
+};
 
-const Snapshots = ({ t, store }) => {
-  useEffect(() => {
-    store.injectReducer("SnapshotsStore", SnapshotsStore);
-  }, []);
+const Snapshots = ({ store }) => {
+	const [isLoaded, setIsLoaded] = useState(false);
 
-  return (
-    <Provider store={store}>
-      <Segment style={{ minHeight: 792 }}>
-        <Router basename={process.env.NODE_ENV === "production" ? "/database" : ""}>
-        <Switch>
-          <Route exact path={"/snapshots"} render={() => <SnapshotsContent t={t} />} />
-          <Redirect to={`/`} />
-        </Switch>
-        </Router>
-      </Segment>
-    </Provider>
-  );
+	useEffect(() => {
+		store.injectReducer("SnapshotsStore", SnapshotsStore);
+		setIsLoaded(true);
+	}, []);
+
+	return isLoaded ? <Overview /> : <Loader active inline="centered" />;
 };
 
 export default Snapshots;

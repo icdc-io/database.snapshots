@@ -1,6 +1,6 @@
+import Immutable from "seamless-immutable";
 /* eslint camelcase: 0 */
 import * as ActionTypes from "./AppConstants";
-import Immutable from "seamless-immutable";
 
 // eslint-disable-next-line new-cap
 const initialState = Immutable({
@@ -27,7 +27,9 @@ export const SnapshotsStore = (state = initialState, action) => {
       return state.set("snapshotsRestoreStatus", "rejected");
     case `${ActionTypes.SNAPSHOTS_RESTORE}_FULFILLED`:
       return Immutable.merge(state, {
-        snapshots: state.snapshots.map((el) => (el.id === action.payload.id ? action.payload : el)),
+        snapshots: state.snapshots.map((el) =>
+          el.id === action.payload.id ? action.payload : el,
+        ),
         snapshotsRestoreStatus: "fulfilled",
       });
 

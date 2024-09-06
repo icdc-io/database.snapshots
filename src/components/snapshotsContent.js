@@ -1,8 +1,5 @@
 import _ from "lodash";
-import PropTypes from "prop-types";
 import React, { useEffect, useState } from "react";
-import { withRouter } from "react-router-dom";
-import "./snapshotsContent.scss";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import { Input, Popup, Table } from "semantic-ui-react";
@@ -11,6 +8,7 @@ import restoreIcon from "../assets/restore-snap.svg";
 import snapIcon from "../assets/snap.svg";
 import { snapshotsListheaders } from "../constants/initialData";
 import { onSearch } from "../utils/search";
+import "./snapshotsContent.scss";
 
 const ApiButton = React.lazy(() => import("container/ApiButton"));
 

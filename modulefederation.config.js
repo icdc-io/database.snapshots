@@ -3,7 +3,7 @@ const { dependencies } = require("./package.json");
 const isEnvProduction = process.env.NODE_ENV === "production";
 
 module.exports = {
-  name: "snapshots",
+  name: "database_snapshots",
   filename: "remoteEntry.js",
   exposes: {
     "./snapshots": "./src/snapshots.js",

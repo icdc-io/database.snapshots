@@ -2,7 +2,7 @@ import _ from "lodash";
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
-import { Input, Popup, Table } from "semantic-ui-react";
+import { Input, Table } from "semantic-ui-react";
 import { fetchSnapshots, restoreSnapshots } from "../AppActions";
 import restoreIcon from "../assets/restore-snap.svg";
 import snapIcon from "../assets/snap.svg";
@@ -11,6 +11,7 @@ import { onSearch } from "../utils/search";
 import "./snapshotsContent.scss";
 
 const ApiButton = React.lazy(() => import("container/ApiButton"));
+const Popup = React.lazy(() => import("container/Popup"));
 
 const SnapshotsContent = () => {
   const { t } = useTranslation();
@@ -90,16 +91,11 @@ const SnapshotsContent = () => {
               <img src={restoreIcon} width={29} alt="Restore icon" />
             </div>
           ) : snapshot.state_name === "Unavailable" ? (
-            <Popup
-              position="left center"
-              inverted
-              content={t("snapshotPopupContent")}
-              trigger={
-                <div className="process-unavailable">
-                  <img src={restoreIcon} width={29} alt="Restore icon" />
-                </div>
-              }
-            />
+            <Popup content={t("snapshotPopupContent")}>
+              <button className="process-unavailable" type="button">
+                <img src={restoreIcon} width={29} alt="Restore icon" />
+              </button>
+            </Popup>
           ) : (
             <div className="process-restoring">
               <span>{t("restoringDots")}</span>

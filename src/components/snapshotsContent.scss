@@ -1,5 +1,9 @@
 .snapshots {
-  padding: 8px 12px !important;
+  padding: 8px 12px;
+
+	.table-container {
+		min-height: 590px;
+	}
 
   .snapshots-header-item {
     display: flex;
@@ -47,10 +51,12 @@
   }
 
   .snapshots-actions {
-    align-items: baseline;
+    align-items: center;
     display: flex;
     justify-content: space-between;
     margin: 20px 0 14px 0;
+		gap: 1rem;
+		flex-wrap: wrap;
   }
   .snapshots-list-table {
     margin-bottom: 0;
@@ -70,9 +76,6 @@
         position: relative;
       }
       .snapshots-not-found-item {
-        position: absolute;
-        top: 55px;
-        left: 40%;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -85,21 +88,6 @@
         }
       }
 
-    }
-
-    thead th {
-      border-left: none !important;
-      background-color: white;
-      padding: 8px 11px;
-      color: #676767 !important;
-
-      &:not(:first-child) {
-        cursor: default;
-
-        &:hover {
-          background-color: white;
-        }
-      }
     }
   }
 
@@ -152,7 +140,7 @@
     }
   }
   .small-input {
-    height: 32px;
-    width: 250px;
+    max-width: 250px;
+		width: 100%;
   }
 }

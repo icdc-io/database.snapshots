@@ -1,0 +1,28 @@
+{
+	"en": {
+		"translation": {
+			"snapshotPopupContent": "Restoring is available only for the last snapshot. Contact support if you want to restore to this one.",
+			"restoringDots": "Restoring ...",
+			"snapshotsEmpty": "No Snapshots found",
+			"snapshots": "Snapshots",
+			"snapshotsDescript": "A comprehensive list of snapshots for your database instances. View snapshot details including name, associated instance, type, and creation time. Restore your Instance data based on selected snapshots. ",
+			"name": "Name",
+			"instance": "Instance",
+			"isType": "Type",
+			"creationDate": "Creation Date"
+		}
+	},
+	"ru": {
+		"translation": {
+			"snapshotPopupContent": "Восстановление доступно только для последнего снапшота. Если вы хотите восстановить эту версию, обратитесь в службу поддержки.",
+			"restoringDots": "Восстановление ...",
+			"snapshotsEmpty": "Снапшоты не найдены",
+			"snapshots": "Снапшоты",
+			"snapshotsDescript": "Полный список снапшотов для инстансов вашей базы данных. Просмотр сведений о снапшоте, включая имя, связанный инстанс, тип и время создания. Восстанавливайте данные своего инстанса на основе выбранных спапшотов.",
+			"name": "Имя",
+			"instance": "Инстанс",
+			"isType": "Тип",
+			"creationDate": "Дата создания"
+		}
+	}
+}

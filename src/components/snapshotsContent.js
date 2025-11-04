@@ -1,5 +1,5 @@
 import _ from "lodash";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchSnapshots, restoreSnapshots } from "../AppActions";
@@ -33,7 +33,6 @@ const SnapshotsContent = () => {
 	);
 
 	const user = useSelector((state) => state.host.user);
-	const baseUrls = useSelector((state) => state.host.baseUrls);
 
 	const [search, setSearch] = useState("");
 	const [direction, setDirection] = useState("ascending");
@@ -94,6 +93,7 @@ const SnapshotsContent = () => {
 			if (header.name === "process") {
 				content =
 					snapshot.state_name === "Available" ? (
+						// biome-ignore lint/a11y/noStaticElementInteractions: temporary fix
 						<div
 							className="process"
 							onClick={() => dispatch(restoreSnapshots(snapshot.id))}
